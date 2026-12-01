@@ -1,4 +1,5 @@
 import { Instagram, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { MapLink } from "@/components/ui/MapLink";
 import { Link } from "@tanstack/react-router";
 import { footerLinks, legalLinks } from "./nav-config";
 import { mailHref, site, telHref, whatsappHref, whatsappMessages } from "@/config/site";
@@ -47,13 +48,13 @@ export function Footer() {
           <ul className="mt-6 space-y-4 text-sm text-primary-foreground/80">
             <li className="flex gap-3">
               <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden />
-              <span>
+              <MapLink className="cursor-pointer text-left transition-colors hover:text-primary-foreground">
                 {site.location.village}, {site.location.city},<br />
                 {site.location.state}
                 <span className="mt-1 block text-primary-foreground/60">
                   {site.location.landmark}
                 </span>
-              </span>
+              </MapLink>
             </li>
             <li className="flex gap-3">
               <Phone className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden />

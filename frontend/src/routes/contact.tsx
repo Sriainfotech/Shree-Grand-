@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { FormEvent, useState } from "react";
 import { CheckCircle2, Mail, MapPin, Phone, Instagram } from "lucide-react";
+import { MapLink } from "@/components/ui/MapLink";
 import { pageMeta, canonical } from "@/lib/seo";
 import { images } from "@/data/images";
 import { site, telHref, mailHref, whatsappHref, whatsappMessages } from "@/config/site";
@@ -267,8 +268,12 @@ function ContactPage() {
                   <p className="text-[0.7rem] uppercase tracking-[0.2em] text-muted-foreground">
                     Location
                   </p>
-                  <p className="mt-1 text-lg font-medium">{site.location.full}</p>
-                  <p className="mt-1 text-sm text-muted-foreground">{site.location.landmark}</p>
+                  <MapLink className="block cursor-pointer text-left transition-colors hover:text-accent">
+                    <span className="mt-1 block text-lg font-medium">{site.location.full}</span>
+                    <span className="mt-1 block text-sm text-muted-foreground">
+                      {site.location.landmark}
+                    </span>
+                  </MapLink>
                 </div>
               </li>
             </ul>

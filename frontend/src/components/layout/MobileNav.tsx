@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { Link } from "@tanstack/react-router";
 import { X, Phone, MessageCircle, MapPin } from "lucide-react";
+import { MapLink } from "@/components/ui/MapLink";
 import { Logo } from "@/components/brand/Logo";
 import { experienceCategories } from "@/data/experience-categories";
 import { site, telHref, whatsappHref, whatsappMessages } from "@/config/site";
@@ -138,10 +139,10 @@ export function MobileNav({ open, onClose }: { open: boolean; onClose: () => voi
         <div className="shrink-0 space-y-4 border-t border-border px-6 py-6">
           <div className="flex items-start gap-3">
             <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden />
-            <p className="text-[0.8rem] leading-relaxed text-muted-foreground">
+            <MapLink className="cursor-pointer text-left text-[0.8rem] leading-relaxed text-muted-foreground transition-colors hover:text-foreground">
               {site.location.full}
               <span className="block text-muted-foreground">{site.location.landmark}</span>
-            </p>
+            </MapLink>
           </div>
           <a
             href={telHref}

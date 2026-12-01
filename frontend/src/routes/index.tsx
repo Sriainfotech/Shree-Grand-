@@ -8,9 +8,10 @@ import { facilities, featuredFacilitySlugs } from "@/data/facilities";
 import { galleryItems } from "@/data/gallery";
 import { packageCategories } from "@/data/packages";
 import { homeFaqItems } from "@/components/home/FaqPreview";
-import { ActionLink, ActionAnchor } from "@/components/ui/actions";
+import { ActionLink } from "@/components/ui/actions";
 import { Eyebrow, Figure, SectionHeader } from "@/components/ui/section";
 import { CtaBand } from "@/components/ui/page";
+import { MapLink } from "@/components/ui/MapLink";
 import { ArchViz } from "@/components/explore/ArchViz";
 import { TrustStrip } from "@/components/home/TrustStrip";
 import { FaqPreview } from "@/components/home/FaqPreview";
@@ -94,10 +95,10 @@ function HomePage() {
               Book your stay
             </ActionLink>
           </div>
-          <p className="mt-12 flex items-center gap-3 text-[0.66rem] font-semibold uppercase tracking-[0.3em] text-primary-foreground/70">
+          <MapLink className="reveal pointer-events-auto mt-12 flex w-fit cursor-pointer items-center gap-3 text-[0.66rem] font-semibold uppercase tracking-[0.3em] text-primary-foreground/70 transition-colors hover:text-primary-foreground">
             <MapPin className="h-3.5 w-3.5 text-accent" aria-hidden />
             Vempally · Mancherial · Telangana
-          </p>
+          </MapLink>
         </div>
       </section>
 
@@ -354,23 +355,20 @@ function HomePage() {
               </div>
             </dl>
             <div className="mt-10">
-              <ActionAnchor
-                href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-                  "Vempally Municipality Office, Mancherial, Telangana",
-                )}`}
-                variant="outline"
-              >
+              <MapLink className="group inline-flex cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-sm border border-current px-7 py-3.5 text-[0.72rem] font-semibold uppercase tracking-[0.2em] text-foreground transition-all duration-300 hover:border-primary hover:bg-primary hover:text-primary-foreground">
                 Get directions
-              </ActionAnchor>
+              </MapLink>
             </div>
           </div>
-          <div className="flex min-h-[20rem] flex-col items-center justify-center border border-dashed border-border bg-card p-10 text-center">
-            <MapPin className="h-6 w-6 text-accent" aria-hidden />
-            <p className="display-lg mt-5">Map coming soon</p>
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted-foreground">
-              The exact pin and street address will be published once confirmed by the property.
-              Call or message us and we will share directions.
-            </p>
+          <div className="min-h-[20rem] overflow-hidden border border-border bg-card">
+            <iframe
+              title="Shri Grand Farmstay location on Google Maps"
+              src={site.location.embedUrl}
+              className="h-full min-h-[24rem] w-full border-0"
+              loading="lazy"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allowFullScreen
+            />
           </div>
         </div>
       </section>

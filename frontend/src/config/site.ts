@@ -30,6 +30,11 @@ export const site = {
     landmark: "Near Vempally Municipality Office line",
     short: "Vempally · Mancherial · Telangana",
     full: "Vempally, Mancherial, Telangana, India",
+    // Full Google Maps page — used by every clickable location/link.
+    mapUrl: "https://www.google.com/maps?cid=7985414613720850180",
+    // Embed URL — only valid inside an iframe (home page map).
+    embedUrl:
+      "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3775.260026904965!2d79.4119978!3d18.875542199999998!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a32cbf597b3bad3%3A0x6ed1e4485b0b5f04!2sShrigrandfarmstay!5e0!3m2!1sen!2sin!4v1796111404250!5m2!1sen!2sin",
     // PENDING: exact street address, PIN code and Google Maps coordinates.
     streetAddress: null as string | null,
     postalCode: null as string | null,
