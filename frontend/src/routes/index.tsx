@@ -27,7 +27,9 @@ export const Route = createFileRoute("/")({
       description:
         "A premium farm stay and celebration venue in Vempally, Mancherial, Telangana. Stays, weddings, birthdays, corporate outings and private celebrations.",
       path: "/",
-    }),
+    }).concat([
+      { name: "google-site-verification", content: "VkMNJ988R5-_tkkg9O--Q4BTqgmnOp-PoA1Z8dPlh6w" },
+    ]),
     links: [
       ...canonical("/"),
       // The hero's first slide is the LCP element — without this the
