@@ -150,10 +150,10 @@ export const categoryBySlug = (slug: string) => experienceCategories.find((c) =>
 
 /** Legacy individual-experience slug → the category page (and anchor) it now
  * lives on, so old links redirect straight to the right subsection. */
-export const legacyExperienceRedirect: Record<string, { category: string; hash: string }> =
+export const legacyExperienceRedirect: Record<string, { category: string; member: string }> =
   Object.fromEntries(
     experienceCategories.flatMap((cat) =>
-      cat.members.map((memberSlug) => [memberSlug, { category: cat.slug, hash: memberSlug }]),
+      cat.members.map((memberSlug) => [memberSlug, { category: cat.slug, member: memberSlug }]),
     ),
   );
 

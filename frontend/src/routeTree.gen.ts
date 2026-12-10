@@ -32,6 +32,7 @@ import { Route as AdminPropertyRouteImport } from './routes/admin.property'
 import { Route as AdminTestimonialsRouteImport } from './routes/admin.testimonials'
 import { Route as ExperiencesIndexRouteImport } from './routes/experiences.index'
 import { Route as ExperiencesSlugRouteImport } from './routes/experiences.$slug'
+import { Route as ExperiencesSlugMemberRouteImport } from './routes/experiences_.$slug.$member'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -148,6 +149,11 @@ const ExperiencesSlugRoute = ExperiencesSlugRouteImport.update({
   path: '/experiences/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ExperiencesSlugMemberRoute = ExperiencesSlugMemberRouteImport.update({
+  id: '/experiences_/$slug/$member',
+  path: '/experiences/$slug/$member',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -173,6 +179,7 @@ export interface FileRoutesByFullPath {
   '/experiences/$slug': typeof ExperiencesSlugRoute
   '/admin/': typeof AdminIndexRoute
   '/experiences/': typeof ExperiencesIndexRoute
+  '/experiences/$slug/$member': typeof ExperiencesSlugMemberRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -198,6 +205,7 @@ export interface FileRoutesByTo {
   '/experiences/$slug': typeof ExperiencesSlugRoute
   '/admin': typeof AdminIndexRoute
   '/experiences': typeof ExperiencesIndexRoute
+  '/experiences/$slug/$member': typeof ExperiencesSlugMemberRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -224,6 +232,7 @@ export interface FileRoutesById {
   '/experiences/$slug': typeof ExperiencesSlugRoute
   '/admin/': typeof AdminIndexRoute
   '/experiences/': typeof ExperiencesIndexRoute
+  '/experiences_/$slug/$member': typeof ExperiencesSlugMemberRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -251,6 +260,7 @@ export interface FileRouteTypes {
     | '/experiences/$slug'
     | '/admin/'
     | '/experiences/'
+    | '/experiences/$slug/$member'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -276,6 +286,7 @@ export interface FileRouteTypes {
     | '/experiences/$slug'
     | '/admin'
     | '/experiences'
+    | '/experiences/$slug/$member'
   id:
     | '__root__'
     | '/'
@@ -301,6 +312,7 @@ export interface FileRouteTypes {
     | '/experiences/$slug'
     | '/admin/'
     | '/experiences/'
+    | '/experiences_/$slug/$member'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -327,6 +339,7 @@ export interface RootRouteChildren {
   ExperiencesSlugRoute: typeof ExperiencesSlugRoute
   AdminIndexRoute: typeof AdminIndexRoute
   ExperiencesIndexRoute: typeof ExperiencesIndexRoute
+  ExperiencesSlugMemberRoute: typeof ExperiencesSlugMemberRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -492,6 +505,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ExperiencesSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/experiences_/$slug/$member': {
+      id: '/experiences_/$slug/$member'
+      path: '/experiences/$slug/$member'
+      fullPath: '/experiences/$slug/$member'
+      preLoaderRoute: typeof ExperiencesSlugMemberRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -519,6 +539,7 @@ const rootRouteChildren: RootRouteChildren = {
   ExperiencesSlugRoute: ExperiencesSlugRoute,
   AdminIndexRoute: AdminIndexRoute,
   ExperiencesIndexRoute: ExperiencesIndexRoute,
+  ExperiencesSlugMemberRoute: ExperiencesSlugMemberRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

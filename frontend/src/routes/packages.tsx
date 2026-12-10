@@ -6,6 +6,7 @@ import { PageHero, CtaBand } from "@/components/ui/page";
 import { SectionHeader, InfoNote } from "@/components/ui/section";
 import { ActionLink, WhatsAppButton } from "@/components/ui/actions";
 import { whatsappMessages, PRICE_ON_REQUEST } from "@/config/site";
+import { legacyExperienceRedirect } from "@/data/experience-categories";
 import {
   Accordion,
   AccordionContent,
@@ -123,10 +124,13 @@ function PackageCard({ category }: { category: PackageCategory }) {
         <span className="text-[0.72rem] font-semibold uppercase tracking-[0.2em]">
           {PRICE_ON_REQUEST}
         </span>
-        {category.experienceSlug ? (
+        {category.experienceSlug && legacyExperienceRedirect[category.experienceSlug] ? (
           <Link
-            to="/experiences/$slug"
-            params={{ slug: category.experienceSlug }}
+            to="/experiences/$slug/$member"
+            params={{
+              slug: legacyExperienceRedirect[category.experienceSlug]!.category,
+              member: category.experienceSlug,
+            }}
             className="group inline-flex items-center gap-1.5 border-b border-accent pb-1 text-[0.64rem] font-semibold uppercase tracking-[0.22em] transition-colors hover:text-primary hover:border-primary"
           >
             View experience

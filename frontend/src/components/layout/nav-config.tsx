@@ -7,7 +7,7 @@ export type NavItem = { label: string; to: string; children?: NavChild[] };
 export const navItems: NavItem[] = [
   { label: "Home", to: "/" },
   {
-    label: "Stay",
+    label: "About",
     to: "/about",
     children: [
       { label: "About the Property", to: "/about" },

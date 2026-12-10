@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { createFileRoute, notFound, redirect, Link } from "@tanstack/react-router";
 import { pageMeta, canonical, jsonLd, breadcrumbSchema } from "@/lib/seo";
 import { experiences, type Experience } from "@/data/experiences";
@@ -27,9 +28,8 @@ export const Route = createFileRoute("/experiences/$slug")({
     const legacy = legacyExperienceRedirect[params.slug];
     if (legacy) {
       throw redirect({
-        to: "/experiences/$slug",
-        params: { slug: legacy.category },
-        hash: legacy.hash,
+        to: "/experiences/$slug/$member",
+        params: { slug: legacy.category, member: legacy.member },
       });
     }
     const category = categoryBySlug(params.slug);
@@ -62,8 +62,16 @@ export const Route = createFileRoute("/experiences/$slug")({
       ),
     };
   },
-  component: ExperienceCategoryPage,
+  component: CategoryRoute,
 });
+
+function CategoryRoute() {
+  const { category, members } = Route.useLoaderData() as {
+    category: ExperienceCategory;
+    members: Experience[];
+  };
+  return <ExperienceCategoryPage category={category} members={members} />;
+}
 
 function MemberSection({ experience, index }: { experience: Experience; index: number }) {
   const spaces = experience.spaces
@@ -144,11 +152,20 @@ function MemberSection({ experience, index }: { experience: Experience; index: n
   );
 }
 
-function ExperienceCategoryPage() {
-  const { category, members } = Route.useLoaderData() as {
-    category: ExperienceCategory;
-    members: Experience[];
-  };
+export function ExperienceCategoryPage({
+  category,
+  members,
+  focus,
+}: {
+  category: ExperienceCategory;
+  members: Experience[];
+  /** Experience slug to scroll to (from /experiences/<category>/<experience>). */
+  focus?: string | undefined;
+}) {
+  useEffect(() => {
+    if (!focus) return;
+    document.getElementById(focus)?.scrollIntoView({ block: "start" });
+  }, [focus]);
 
   return (
     <>
