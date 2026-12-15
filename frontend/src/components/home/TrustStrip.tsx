@@ -19,7 +19,7 @@ const items = [
   },
   {
     icon: Percent,
-    label: "50% advance to confirm",
+    label: "25% advance to confirm",
     body: "Payable online or offline — the rest is settled once your booking is finalised.",
   },
   {

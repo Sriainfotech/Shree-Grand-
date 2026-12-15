@@ -1,4 +1,3 @@
-import { faqItems } from "@/data/faq";
 import { SectionHeader } from "@/components/ui/section";
 import { WhatsAppButton } from "@/components/ui/actions";
 import { whatsappMessages } from "@/config/site";
@@ -10,63 +9,63 @@ import {
 } from "@/components/ui/accordion";
 
 /**
- * Homepage FAQ preview. Reuses the exact four Q&As from the About page
- * (src/data/faq.ts) plus three new questions.
+ * Homepage FAQ — copy from the digital-marketing brief (ShriGrandFarmStay.pdf).
+ * Each question is an H3 with its answer visible, as specified there.
  *
- * Two of the three new questions ("decorators/caterers" and "alcohol/DJ")
- * are genuinely unconfirmed policies — those answers are honest
- * placeholders, marked below, exactly like the site's existing
- * "Map coming soon" pattern. The third ("is the property private for our
- * booking") is answered truthfully rather than placeheld, because the site
- * already states this as fact elsewhere (the homepage intro and the About
- * page both say the whole property is exclusive to one booking at a time)
- * — placeholdering it here would just contradict what the site already
- * commits to two sections above.
+ * Exported so index.tsx's head() builds the FAQPage schema from the exact same
+ * list this component renders — keep them in sync.
  */
-const newQuestions = [
+export const homeFaqItems = [
+  {
+    id: "location",
+    question: "Where is Shri Grand Farm Stay located?",
+    answer:
+      "Shri Grand Farm Stay is located in Vempally, Mancherial, Telangana, near the Vempally Municipality Office.",
+  },
   {
     id: "private-property",
-    question: "Is the whole property private for our booking, or shared with other guests?",
-    // Already an established claim (index.tsx intro, about.tsx "Our vision"),
-    // not a new one — reused rather than placeheld.
+    question: "Is Shri Grand Farm Stay a private property?",
     answer:
-      "The whole property is yours for the duration of your booking — there are no shared lobbies and no other bookings running alongside yours.",
+      "Yes. Your confirmed booking is for your group, without unrelated bookings sharing the property.",
   },
   {
-    id: "outside-vendors",
-    question: "Can we bring our own decorators or caterers?",
-    /* CONFIRM WITH PROPERTY: outside catering/decor policy */
+    id: "facilities",
+    question: "What facilities are available at the farmhouse?",
     answer:
-      "Our policy on outside decorators and caterers is being confirmed with the property. Ask us when you enquire and we'll give you a clear answer before you book.",
+      "The property features a swimming pool, open lawn, air-conditioned bedrooms, party hall, garden, dining area and campfire space.",
   },
   {
-    id: "alcohol-dj",
-    question: "Is alcohol or a DJ/sound system allowed?",
-    /* CONFIRM WITH PROPERTY: alcohol and DJ/sound-system policy */
+    id: "celebrations",
+    question: "Can I book the property for birthdays and wedding functions?",
     answer:
-      "Our policy on alcohol and sound systems or DJs is being confirmed with the property. Ask us directly and we'll tell you exactly what's allowed for your date.",
+      "Yes. You can enquire about birthdays, wedding functions, pre-wedding events and other private celebrations.",
+  },
+  {
+    id: "pricing",
+    question: "Are package prices available online?",
+    answer: "Prices are shared on request based on your dates, group size and occasion.",
+  },
+  {
+    id: "advance",
+    question: "How much advance payment is required?",
+    answer: "A 25% advance is required to confirm your booking. Payment can be made online or offline.",
   },
 ];
 
-// Exported so index.tsx's head() can build FAQPage schema from the exact
-// same list this component renders — keep them in sync.
-export const homeFaqItems = [...faqItems, ...newQuestions];
-const items = homeFaqItems;
-
 export function FaqPreview() {
   return (
-    <section className="section-y bg-secondary/50">
+    <section className="section-y">
       <div className="shell max-w-3xl">
-        <SectionHeader
-          eyebrow="FAQ"
-          title="Questions before you book"
-          intro="The things most people ask before their first conversation with us."
-        />
+        <SectionHeader title="Frequently Asked Questions" />
         <Accordion type="single" collapsible className="mt-10">
-          {items.map((item) => (
+          {homeFaqItems.map((item) => (
             <AccordionItem key={item.id} value={item.id}>
-              <AccordionTrigger>{item.question}</AccordionTrigger>
-              <AccordionContent>{item.answer}</AccordionContent>
+              <AccordionTrigger className="py-5 text-[1.15rem] leading-snug sm:text-[1.25rem]">
+                {item.question}
+              </AccordionTrigger>
+              <AccordionContent className="text-[1.02rem] leading-relaxed text-muted-foreground">
+                {item.answer}
+              </AccordionContent>
             </AccordionItem>
           ))}
         </Accordion>

@@ -7,38 +7,45 @@ import { cn } from "@/lib/utils";
 const spaces = [
   {
     key: "pool",
-    label: "Pool",
+    label: "Swimming Pool",
     src: images.pool,
-    description:
-      "A full-sized pool framed by a shaded pergola, open from morning till evening. Good for a slow swim before breakfast or a splash-filled afternoon with the whole family. Loungers and changing space are steps away.",
+    alt: "Swimming pool at Shri Grand Farm Stay",
+    description: "Enjoy a refreshing break with your group.",
   },
   {
     key: "lawn",
-    label: "Lawn",
+    label: "Open Lawn",
     src: images.lawn,
-    description:
-      "An open stretch of green that doubles as a games lawn, a lounging spot, or overflow seating for a celebration. Big enough for cricket, badminton, or simply laying out a mat under the sky.",
+    alt: "Open lawn at Shri Grand Farm Stay",
+    description: "Spend time outdoors, play games or plan gatherings.",
   },
   {
     key: "rooms",
-    label: "Rooms",
+    label: "AC Bedrooms",
     src: images.room,
-    description:
-      "Comfortable, air-conditioned rooms built for a restful stay after a day outdoors. Each one is designed to be simple, clean and quiet — a proper night's sleep between the pool and the campfire.",
+    alt: "Air-conditioned bedroom at Shri Grand Farm Stay",
+    description: "Relax in comfortable rooms during your stay.",
   },
   {
     key: "hall",
     label: "Party Hall",
     src: images.hall,
-    description:
-      "A covered, open-sided pavilion built for groups — birthdays, get-togethers and family functions that need shade and space without being boxed indoors. Easily rearranged to suit the occasion.",
+    alt: "Party hall at Shri Grand Farm Stay",
+    description: "A covered space for celebrations and functions.",
   },
   {
     key: "garden",
-    label: "Garden",
+    label: "Garden and Dining Area",
     src: images.garden,
-    description:
-      "Landscaped paths and greenery that make the property feel like a working farm, not just a venue. A quiet place to walk, take photos, or let kids explore away from the main gathering spots.",
+    alt: "Garden and dining area at Shri Grand Farm Stay",
+    description: "Enjoy relaxed moments and meals together.",
+  },
+  {
+    key: "campfire",
+    label: "Campfire Area",
+    src: images.campfire,
+    alt: "Campfire area at Shri Grand Farm Stay",
+    description: "Make your evenings more memorable.",
   },
 ] as const;
 
@@ -70,9 +77,8 @@ export function PropertyStripScroll() {
     <section className="section-y bg-secondary/50">
       <div className="shell">
         <SectionHeader
-          eyebrow="The property"
-          title="Explore the farmstay"
-          intro="Pool, lawn, rooms, party hall and garden — spaces that work as easily for a quiet weekend as for a full celebration."
+          title="Explore the Spaces at Shri Grand"
+          intro="From outdoor activities to comfortable indoor spaces, the property offers facilities for different occasions."
         />
 
         <div className="mt-14 grid grid-cols-[minmax(7rem,38%)_1fr] gap-4 sm:grid-cols-2 sm:gap-8 lg:gap-16">
@@ -89,7 +95,7 @@ export function PropertyStripScroll() {
                 <img
                   key={s.key}
                   src={s.src}
-                  alt={`${s.label} at a countryside farm stay`}
+                  alt={s.alt}
                   loading={i === 0 ? "eager" : "lazy"}
                   decoding="async"
                   className={cn(
@@ -109,7 +115,7 @@ export function PropertyStripScroll() {
                   itemRefs.current[i] = el;
                 }}
                 data-index={i}
-                className="flex min-h-[60vh] items-center lg:min-h-[70vh]"
+                className="flex min-h-[45vh] items-center lg:min-h-[55vh]"
               >
                 <button
                   type="button"
@@ -124,7 +130,7 @@ export function PropertyStripScroll() {
                   <span className="text-[0.66rem] tracking-[0.22em] text-accent">
                     {String(i + 1).padStart(2, "0")}
                   </span>
-                  <h3 className="display-xl mt-3 transition-colors">{s.label}</h3>
+                  <p className="display-xl mt-3 transition-colors">{s.label}</p>
                   <p className="mt-4 max-w-md text-sm leading-relaxed text-muted-foreground">
                     {s.description}
                   </p>
@@ -135,7 +141,7 @@ export function PropertyStripScroll() {
         </div>
 
         <div className="mt-12 flex flex-wrap items-center gap-6">
-          <ActionLink to="/about">Explore the property</ActionLink>
+          <ActionLink to="/facilities">Explore All Facilities</ActionLink>
         </div>
       </div>
     </section>

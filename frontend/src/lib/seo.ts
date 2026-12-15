@@ -8,6 +8,8 @@ export type PageSeo = {
   path: string;
   ogType?: "website" | "article";
   image?: string;
+  /** Primary + secondary keywords from the SEO brief, rendered as <meta name="keywords">. */
+  keywords?: string[];
 };
 
 /** Resolves any site-relative path to an absolute URL using `site.url`. */
@@ -26,6 +28,7 @@ export function pageMeta({
   path,
   ogType = "website",
   image,
+  keywords,
 }: PageSeo): Meta {
   const meta: Meta = [
     { title },
@@ -41,6 +44,7 @@ export function pageMeta({
     { property: "og:image", content: absoluteUrl(image ?? defaultOgImage) },
     { name: "twitter:image", content: absoluteUrl(image ?? defaultOgImage) },
   ];
+  if (keywords?.length) meta.push({ name: "keywords", content: keywords.join(", ") });
   return meta;
 }
 

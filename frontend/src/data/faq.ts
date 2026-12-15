@@ -23,7 +23,7 @@ export const faqItems: FaqItem[] = [
     id: "advance",
     question: "How do I confirm a booking?",
     answer:
-      "A 50% advance confirms a booking, payable online or offline. The balance and any remaining details are settled once the stay or event is finalised.",
+      "A 25% advance confirms a booking, payable online or offline. The balance and any remaining details are settled once the stay or event is finalised.",
   },
   {
     id: "group",

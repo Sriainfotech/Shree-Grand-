@@ -12,9 +12,9 @@ import { whatsappMessages } from "@/config/site";
 export const Route = createFileRoute("/gallery")({
   head: () => ({
     meta: pageMeta({
-      title: "Gallery — Shri Grand Farm Stay, Mancherial",
+      title: "Farm Stay Photos & Gallery in Mancherial | Shri Grand",
       description:
-        "Pool, rooms, dining, garden, campfire, party hall and more at Shri Grand Farm Stay, Vempally, Mancherial, Telangana.",
+        "Explore photos of Shri Grand Farm Stay in Vempally, Mancherial, featuring its pool, rooms, lawn, party hall, garden and celebration spaces.",
       path: "/gallery",
     }),
     links: canonical("/gallery"),

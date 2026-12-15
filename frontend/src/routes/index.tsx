@@ -1,39 +1,41 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { MapPin } from "lucide-react";
 import { pageMeta, canonical, jsonLd, lodgingSchema, faqSchema } from "@/lib/seo";
-import { site, PRICE_ON_REQUEST } from "@/config/site";
+import { site, whatsappMessages } from "@/config/site";
 import { images } from "@/data/images";
-import { experienceCategories } from "@/data/experience-categories";
-import { facilities, featuredFacilitySlugs } from "@/data/facilities";
 import { galleryItems } from "@/data/gallery";
-import { packageCategories } from "@/data/packages";
-import { homeFaqItems } from "@/components/home/FaqPreview";
-import { ActionLink } from "@/components/ui/actions";
-import { Eyebrow, Figure, SectionHeader } from "@/components/ui/section";
-import { CtaBand } from "@/components/ui/page";
+import { experienceCategories } from "@/data/experience-categories";
+import { ActionLink, WhatsAppButton } from "@/components/ui/actions";
+import { Figure, SectionHeader } from "@/components/ui/section";
 import { MapLink } from "@/components/ui/MapLink";
-import { ArchViz } from "@/components/explore/ArchViz";
-import { TrustStrip } from "@/components/home/TrustStrip";
-import { FaqPreview } from "@/components/home/FaqPreview";
+import { FaqPreview, homeFaqItems } from "@/components/home/FaqPreview";
 import { HeroCarousel } from "@/components/home/HeroCarousel";
 import { PropertyStripScroll } from "@/components/home/PropertyStripScroll";
-import { InstagramFeed } from "@/components/home/InstagramFeed";
-import { TestimonialsCarousel } from "@/components/home/TestimonialsCarousel";
 
+// Copy for this page comes from the digital-marketing brief (ShriGrandFarmStay.pdf,
+// updated Home page section). Heading levels: H1 title, H2 sections, H3 items.
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: pageMeta({
-      title: "Shri Grand Farm Stay — Celebrations in Mancherial",
+      title: "Farm Stay in Mancherial & Celebrations | Shri Grand Farm Stay",
       description:
-        "A premium farm stay and celebration venue in Vempally, Mancherial, Telangana. Stays, weddings, birthdays, corporate outings and private celebrations.",
+        "Discover Shri Grand Farm Stay in Vempally, Mancherial. Enjoy a private setting for family stays, celebrations, weddings and group outings.",
       path: "/",
+      keywords: [
+        "Farm Stay in Mancherial",
+        "Private Farm Stay in Mancherial",
+        "Farmhouse in Mancherial",
+        "Weekend Getaway in Mancherial",
+        "Wedding Venue in Mancherial",
+        "Birthday Celebration Venue",
+        "Corporate Outing Venue",
+      ],
     }).concat([
       { name: "google-site-verification", content: "VkMNJ988R5-_tkkg9O--Q4BTqgmnOp-PoA1Z8dPlh6w" },
     ]),
     links: [
       ...canonical("/"),
-      // The hero's first slide is the LCP element — without this the
-      // browser only discovers it once HeroCarousel itself renders/hydrates.
+      // The hero's first slide is the LCP element.
       { rel: "preload", as: "image", href: images.hero, fetchPriority: "high" },
     ],
     scripts: [...jsonLd(lodgingSchema()), ...jsonLd(faqSchema(homeFaqItems))],
@@ -41,32 +43,72 @@ export const Route = createFileRoute("/")({
   component: HomePage,
 });
 
-const pillars = [
+const reasons = [
+  ["One Private Property", "Enjoy the property with your group without sharing it with unrelated bookings."],
+  [
+    "Spaces for Different Occasions",
+    "Bring together a swimming pool, open lawn, party hall, garden and comfortable rooms in one place.",
+  ],
+  [
+    "Stay and Celebrate Together",
+    "Enjoy overnight stays, family outings, birthdays, wedding functions and corporate gatherings at the same venue.",
+  ],
+  [
+    "A Break from Everyday Routine",
+    "Spend time outdoors, enjoy the open surroundings and create special moments with the people who matter.",
+  ],
+  [
+    "Arrangements Based on Your Needs",
+    "Discuss your dates, group size and occasion with our team to understand suitable packages and arrangements.",
+  ],
+] as const;
+
+const occasions = [
   {
-    title: "Stay",
-    body: "Air-conditioned rooms for a night, a weekend or longer, on a property you don't have to share with strangers.",
+    title: "Family Stays",
+    body: "Enjoy quality time with your family in a private farmhouse setting. Relax, spend time outdoors and enjoy a break from your usual routine.",
+    slug: "stays-family",
   },
   {
-    title: "Celebrate",
-    body: "The lawn, party hall and dining areas adapt to birthdays, weddings, offsites and family functions of any format.",
+    title: "Birthdays and Private Celebrations",
+    body: "Celebrate birthdays and special occasions with your favourite people. Discuss your event requirements and arrangements with our team.",
+    slug: "celebrations",
   },
   {
-    title: "Escape",
-    body: "A day trip or a weekend away from the city, with the pool, garden and open sky doing most of the work.",
+    title: "Weddings and Pre-Wedding Events",
+    body: "Explore the indoor and outdoor spaces for wedding-related functions and pre-wedding celebrations.",
+    slug: "weddings",
   },
   {
-    title: "Connect",
-    body: "Shared meals, a campfire in the evening and enough open space for a group to actually spend time together.",
+    title: "Corporate and Team Outings",
+    body: "Bring your colleagues together for an outing, team activity or informal gathering in a different setting.",
+    slug: "corporate-outings",
   },
 ];
 
+const packageList = [
+  "Stay Packages",
+  "Day Out Packages",
+  "Event Packages",
+  "Wedding Packages",
+  "Corporate Packages",
+  "Seasonal Packages",
+];
+
+const steps = [
+  ["Share Your Requirements", "Tell us your preferred dates, group size and occasion."],
+  ["Discuss the Package", "Our team will help you understand the available options and pricing."],
+  ["Confirm Your Booking", "A 25% advance is required to confirm your booking."],
+  ["Make the Payment", "The advance can be paid online or offline."],
+  ["Finalise Your Plans", "Discuss the remaining arrangements with our team."],
+] as const;
+
+const bodyText = "mt-6 max-w-md text-[0.98rem] leading-relaxed text-muted-foreground";
+
+const heroTitle = "Farm Stay in Mancherial – A Place to Stay, Relax and Celebrate";
+
 function HomePage() {
-  const spaces = featuredFacilitySlugs
-    .map((slug) => facilities.find((f) => f.slug === slug))
-    .filter((f): f is NonNullable<typeof f> => Boolean(f));
-
   const galleryPreview = galleryItems.slice(0, 6);
-
   return (
     <>
       {/* HERO */}
@@ -78,162 +120,131 @@ function HomePage() {
             behind this block in the DOM) stay clickable through it; the
             interactive controls below opt back in with pointer-events-auto. */}
         <div className="shell pointer-events-none w-full pb-16 pt-36 text-primary-foreground sm:pb-24">
-          <p className="reveal text-[0.68rem] font-semibold uppercase tracking-[0.34em] text-primary-foreground/75">
+          <p className="reveal text-[0.68rem] font-semibold uppercase tracking-[0.34em] text-primary-foreground/75" style={{ animationDelay: "0ms" }}>
             {site.nameUpper}
           </p>
-          <h1 className="display-hero reveal mt-6 max-w-4xl text-balance">
-            A Perfect Place
-            <br />
-            for Celebrations
+          <h1 className="display-hero mt-6 max-w-4xl text-balance" aria-label={heroTitle}>
+            {heroTitle.split(" ").map((w, i) => (
+              <span key={i} aria-hidden className="inline-block overflow-hidden align-bottom pb-[0.12em]">
+                <span className="hero-word" style={{ animationDelay: `${150 + i * 70}ms` }}>
+                  {w}
+                </span>
+                {"\u00a0"}
+              </span>
+            ))}
           </h1>
-          <p className="reveal mt-7 max-w-lg text-[1rem] leading-relaxed text-primary-foreground/80">
-            A beautiful destination for stays, celebrations, gatherings and memorable experiences.
+          <div aria-hidden className="hero-rule mt-6 h-px w-24 bg-accent" style={{ animationDelay: "850ms" }} />
+          <p className="reveal mt-7 max-w-xl text-[1rem] leading-relaxed text-primary-foreground/85" style={{ animationDelay: "1000ms" }}>
+            Looking for a <strong>farm stay in Mancherial</strong> for a family getaway or special
+            occasion? Welcome to Shri Grand Farm Stay in Vempally, Telangana.
           </p>
-          <div className="reveal pointer-events-auto mt-10 flex flex-wrap gap-4">
+          <p className="reveal mt-4 max-w-xl text-[1rem] leading-relaxed text-primary-foreground/85" style={{ animationDelay: "1150ms" }}>
+            Enjoy time with family, friends or colleagues in a private setting with comfortable
+            rooms, a swimming pool, open lawn and party hall.
+          </p>
+          <p className="reveal mt-4 max-w-xl text-[1rem] leading-relaxed text-primary-foreground/85" style={{ animationDelay: "1300ms" }}>
+            Whether it is a weekend stay, birthday celebration, wedding function or team outing,
+            Shri Grand offers a place to bring everyone together.
+          </p>
+          <div className="reveal pointer-events-auto mt-10 flex flex-wrap gap-4" style={{ animationDelay: "1450ms" }}>
             <ActionLink to="/about" variant="gold">
-              Explore the farmstay
+              Explore the Property
             </ActionLink>
             <ActionLink to="/booking" variant="ghostLight">
-              Book your stay
+              Book Your Stay
             </ActionLink>
           </div>
-          <MapLink className="reveal pointer-events-auto mt-12 flex w-fit cursor-pointer items-center gap-3 text-[0.66rem] font-semibold uppercase tracking-[0.3em] text-primary-foreground/70 transition-colors hover:text-primary-foreground">
+          <MapLink className="reveal [animation-delay:1600ms] pointer-events-auto mt-12 flex w-fit cursor-pointer items-center gap-3 text-[0.66rem] font-semibold uppercase tracking-[0.3em] text-primary-foreground/70 transition-colors hover:text-primary-foreground">
             <MapPin className="h-3.5 w-3.5 text-accent" aria-hidden />
-            Vempally · Mancherial · Telangana
+            Location: Vempally, Mancherial, Telangana.
           </MapLink>
         </div>
       </section>
 
-      {/* SECTION 2 — EDITORIAL INTRO */}
+      {/* WHY CHOOSE — heading, intro and cards on the left; photo on the right spanning the same height */}
       <section className="section-y">
-        <div className="shell grid items-center gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
+        <div className="shell grid items-stretch gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-12">
           <div>
-            <Eyebrow>{site.tagline}</Eyebrow>
-            <h2 className="display-xl mt-6 text-balance">More than a stay.</h2>
-            <p className="mt-6 max-w-md text-[1rem] leading-relaxed text-muted-foreground">
-              A place to stay, celebrate, gather and create memories.
+            <h2 className="display-xl text-balance">
+              Why Choose Shri Grand Farm Stay in Mancherial?
+            </h2>
+            <p className="mt-5 max-w-2xl text-[0.98rem] leading-relaxed text-muted-foreground">
+              Choosing the right place makes every gathering more enjoyable. At Shri Grand Farm
+              Stay, you get a private setting where your family, friends or colleagues can spend
+              quality time together.
             </p>
-            <p className="mt-5 max-w-md text-[0.95rem] leading-relaxed text-muted-foreground">
-              Shri Grand Farm Stay is a private property in Vempally, Mancherial — open lawns, a
-              swimming pool, an indoor party hall and air-conditioned rooms, held together by quiet
-              green space.
-            </p>
-            <p className="mt-5 max-w-md text-[0.95rem] leading-relaxed text-muted-foreground">
-              Whether you're booking a weekend for the family, a milestone birthday, a wedding
-              function or a day away from work with your team, the whole property is yours for the
-              duration — no shared lobbies, no other bookings running alongside yours.
-            </p>
-            <div className="mt-10">
-              <ActionLink to="/about" variant="link">
-                About the property
-              </ActionLink>
+            <div className="mt-6 grid auto-rows-fr gap-2.5 sm:grid-cols-2">
+              {reasons.map(([title, body]) => (
+                <div
+                  key={title}
+                  className="rounded-sm border border-border bg-card px-3.5 py-3 shadow-sm transition-all duration-500 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md"
+                >
+                  <h3 className="font-display text-[1.02rem] font-semibold leading-tight text-primary">
+                    {title}
+                  </h3>
+                  <p className="mt-1 text-[0.78rem] leading-snug text-muted-foreground">
+                    {body}
+                  </p>
+                </div>
+              ))}
             </div>
           </div>
-          <Figure
-            src={images.aerial}
-            alt="Aerial view of open lawns, garden and a pool at a countryside property"
-            ratio="5/4"
-          />
+          <div className="relative aspect-[4/3] overflow-hidden lg:aspect-auto">
+            <img
+              src={images.aerial}
+              alt="Aerial view of open lawns, garden and a pool at a countryside property"
+              loading="lazy"
+              decoding="async"
+              className="absolute inset-0 h-full w-full object-cover img-zoom"
+            />
+          </div>
         </div>
       </section>
 
-      {/* SECTION 3 — EXPLORE THE FARMSTAY (scroll-linked sticky gallery) */}
+      {/* SPACES — scroll-linked sticky gallery */}
       <PropertyStripScroll />
 
-      {/* SECTION 4 — CHOOSE YOUR EXPERIENCE */}
+      {/* OCCASIONS — original image-card layout */}
       <section className="section-y">
         <div className="shell">
-          <SectionHeader
-            eyebrow="Experiences"
-            title="Choose your experience"
-            intro="Every visit is planned around the occasion — a family weekend, a birthday, an offsite or a wedding."
-          />
+          <div className="max-w-2xl">
+            <h2 className="display-xl text-balance">Something Special for Every Occasion</h2>
+            <p className="mt-5 text-[0.98rem] leading-relaxed text-muted-foreground">
+              Planning a quiet family getaway or a celebration with a group? Explore the
+              experiences available at Shri Grand.
+            </p>
+          </div>
           <div className="mt-14 grid gap-6 sm:grid-cols-2">
-            {experienceCategories.map((cat) => (
-              <Link
-                key={cat.slug}
-                to="/experiences/$slug"
-                params={{ slug: cat.slug }}
-                className="group relative isolate flex min-h-[24rem] flex-col justify-end overflow-hidden bg-ink p-7 text-primary-foreground"
-              >
-                <img
-                  src={images[cat.image]}
-                  alt={cat.name}
-                  loading="lazy"
-                  decoding="async"
-                  className="absolute inset-0 -z-10 h-full w-full object-cover opacity-90 transition-transform duration-[1.2s] ease-out group-hover:scale-105"
-                />
-                <div aria-hidden className="absolute inset-0 -z-10 card-scrim" />
-                <h3 className="display-lg">{cat.name}</h3>
-                <p className="mt-3 max-w-xs text-sm leading-relaxed text-primary-foreground/80">
-                  {cat.tagline}
-                </p>
-                <span className="mt-6 inline-block w-fit border-b border-accent pb-1 text-[0.66rem] font-semibold uppercase tracking-[0.22em] text-accent">
-                  Discover
-                </span>
-              </Link>
-            ))}
+            {occasions.map((o) => {
+              const cat = experienceCategories.find((c) => c.slug === o.slug);
+              return (
+                <Link
+                  key={o.slug}
+                  to="/experiences/$slug"
+                  params={{ slug: o.slug }}
+                  className="group relative isolate flex min-h-[24rem] flex-col justify-end overflow-hidden bg-ink p-7 text-primary-foreground"
+                >
+                  <img
+                    src={images[cat?.image ?? "hall"]}
+                    alt={o.title}
+                    loading="lazy"
+                    decoding="async"
+                    className="absolute inset-0 -z-10 h-full w-full object-cover opacity-90 transition-transform duration-[1.2s] ease-out group-hover:scale-105"
+                  />
+                  <div aria-hidden className="absolute inset-0 -z-10 card-scrim" />
+                  <h3 className="display-lg">{o.title}</h3>
+                  <p className="mt-3 max-w-sm text-sm leading-relaxed text-primary-foreground/80">
+                    {o.body}
+                  </p>
+                </Link>
+              );
+            })}
           </div>
           <div className="mt-12">
             <ActionLink to="/experiences" variant="outline">
-              All experiences
+              Explore Our Experiences
             </ActionLink>
           </div>
-        </div>
-      </section>
-
-      {/* SECTION 5 — SPACES */}
-      <section className="section-y bg-forest-deep text-primary-foreground">
-        <div className="shell">
-          <Eyebrow className="text-primary-foreground/70">Facilities</Eyebrow>
-          <h2 className="display-xl mt-6 max-w-2xl text-balance">
-            The spaces that make the moments
-          </h2>
-          <div className="mt-14 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
-            {spaces.map((facility, i) => (
-              <Link
-                key={facility.slug}
-                to="/facilities"
-                className="group border-t border-primary-foreground/20 pt-6"
-              >
-                <span className="text-[0.66rem] tracking-[0.22em] text-accent">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <h3 className="display-lg mt-3 transition-colors group-hover:text-accent">
-                  {facility.name}
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-primary-foreground/70">
-                  {facility.summary}
-                </p>
-              </Link>
-            ))}
-          </div>
-          <div className="mt-14">
-            <ActionLink to="/facilities" variant="ghostLight">
-              View all facilities
-            </ActionLink>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 6 — 3D TEASER */}
-      <section className="section-y">
-        <div className="shell grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
-          <div>
-            <Eyebrow>Explore in 3D</Eyebrow>
-            <h2 className="display-xl mt-6 text-balance">Step inside Shri Grand</h2>
-            <p className="mt-6 max-w-md text-[0.98rem] leading-relaxed text-muted-foreground">
-              Explore the property before you arrive.
-            </p>
-            <p className="mt-4 max-w-md text-sm leading-relaxed text-muted-foreground">
-              An interactive walkthrough is being prepared. The visual below is an architectural
-              placeholder, not a render of the actual farmhouse.
-            </p>
-            <div className="mt-10">
-              <ActionLink to="/explore">Explore in 3D</ActionLink>
-            </div>
-          </div>
-          <ArchViz className="w-full" />
         </div>
       </section>
 
@@ -276,89 +287,112 @@ function HomePage() {
         </div>
       </section>
 
-      {/* SECTION 8 — PACKAGES PREVIEW */}
+      {/* PACKAGES — original bordered grid */}
       <section className="section-y">
         <div className="shell">
-          <SectionHeader
-            eyebrow="Packages"
-            title="Formats for every occasion"
-            intro="Pricing is confirmed against your dates, group size and requirements."
-          />
-          <div className="mt-12 grid gap-px overflow-hidden border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
-            {packageCategories.slice(0, 6).map((cat) => (
-              <Link
-                key={cat.id}
-                to="/packages"
-                className="group bg-card px-7 py-10 transition-colors hover:bg-secondary"
-              >
-                <h3 className="display-lg">{cat.label}</h3>
-                <p className="mt-6 text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-accent-foreground/80">
-                  {PRICE_ON_REQUEST}
-                </p>
-              </Link>
-            ))}
+          <div className="max-w-2xl">
+            <h2 className="display-xl text-balance">Packages Designed Around Your Plans</h2>
+            <p className="mt-5 text-[0.98rem] leading-relaxed text-muted-foreground">
+              Every group has different needs. That's why we discuss packages based on your
+              occasion, dates and group requirements. Choose from:
+            </p>
           </div>
-          <div className="mt-12">
-            <ActionLink to="/packages">View packages</ActionLink>
+          <ul className="mt-12 grid gap-px overflow-hidden border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
+            {packageList.map((label) => (
+              <li key={label} className="bg-card">
+                <Link
+                  to="/packages"
+                  className="group flex h-full items-center justify-between gap-4 px-7 py-10 transition-colors duration-300 hover:bg-secondary"
+                >
+                  <span className="display-lg">{label}</span>
+                  <span
+                    aria-hidden
+                    className="text-xl text-accent transition-transform duration-300 group-hover:translate-x-1"
+                  >
+                    →
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-10 font-semibold">Package prices are available on request.</p>
+          <p className="mt-3 text-[0.98rem] leading-relaxed text-muted-foreground">
+            Contact our team to discuss your plans and find a suitable arrangement.
+          </p>
+          <div className="mt-10">
+            <ActionLink to="/packages">View Packages</ActionLink>
           </div>
         </div>
       </section>
 
-      <TrustStrip />
-      <FaqPreview />
-
-      {/* SECTION 9 — WHY */}
+      {/* PLAN YOUR VISIT */}
       <section className="section-y bg-secondary/50">
         <div className="shell">
-          <SectionHeader eyebrow="Why Shri Grand?" title="Four reasons to visit" />
-          <div className="mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
-            {pillars.map((p) => (
-              <div key={p.title} className="border-t border-border pt-6">
-                <h3 className="text-[0.72rem] font-semibold uppercase tracking-[0.26em] text-primary">
-                  {p.title}
-                </h3>
-                <p className="mt-4 text-[0.95rem] leading-relaxed text-muted-foreground">
-                  {p.body}
-                </p>
-              </div>
-            ))}
+          <div className="max-w-2xl">
+            <h2 className="display-xl text-balance">Plan Your Visit</h2>
+            <p className="mt-5 text-[0.98rem] leading-relaxed text-muted-foreground">
+              Planning your visit is simple.
+            </p>
           </div>
+          <ol className="mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-5">
+            {steps.map(([title, desc], i) => (
+              <li key={title} className="border-t border-border pt-6">
+                <span className="text-[0.85rem] font-semibold tracking-[0.22em] text-accent">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <h3 className="mt-3 text-[1.1rem] font-semibold leading-snug text-primary">
+                  {title}
+                </h3>
+                <p className="mt-3 text-[1.02rem] leading-relaxed text-muted-foreground">{desc}</p>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
-      {/* SECTION 10 — TESTIMONIALS */}
-      <TestimonialsCarousel />
+      <FaqPreview />
 
-      {/* SECTION 10b — INSTAGRAM */}
-      <InstagramFeed />
-
-      {/* SECTION 11 — LOCATION */}
+      {/* VISIT / LOCATION — original two-column layout */}
       <section className="section-y bg-secondary/50">
         <div className="shell grid gap-12 lg:grid-cols-2 lg:gap-20">
           <div>
-            <Eyebrow>Location</Eyebrow>
-            <h2 className="display-xl mt-6">Vempally, Mancherial</h2>
-            <dl className="mt-8 space-y-5 text-[0.95rem]">
-              <div>
-                <dt className="eyebrow">Village</dt>
-                <dd className="mt-1">{site.location.village}</dd>
-              </div>
-              <div>
-                <dt className="eyebrow">City</dt>
-                <dd className="mt-1">{site.location.city}</dd>
-              </div>
-              <div>
-                <dt className="eyebrow">State</dt>
-                <dd className="mt-1">{site.location.state}</dd>
-              </div>
-              <div>
-                <dt className="eyebrow">Landmark</dt>
-                <dd className="mt-1">{site.location.landmark}</dd>
-              </div>
-            </dl>
-            <div className="mt-10">
+            <h2 className="display-xl text-balance">
+              Visit Shri Grand Farm Stay in Vempally, Mancherial
+            </h2>
+            <p className="mt-6 text-[0.98rem] leading-relaxed text-muted-foreground">
+              Make time for the people who matter and enjoy a different kind of getaway.
+            </p>
+            <address className="mt-6 text-[0.95rem] not-italic leading-relaxed text-muted-foreground">
+              Shri Grand Farm Stay
+              <br />
+              {site.location.village}, {site.location.city}
+              <br />
+              {site.location.state}, India
+              <br />
+              Landmark: {site.location.landmark}.
+            </address>
+            <p className="mt-6 text-[0.95rem] leading-relaxed text-muted-foreground">
+              Phone / WhatsApp: {site.contact.phoneDisplay}
+              <br />
+              Email: {site.contact.email}
+              <br />
+              Instagram: @{site.social.instagram}
+            </p>
+            <p className="mt-6 text-[0.98rem] leading-relaxed text-muted-foreground">
+              Have a plan in mind? Get in touch with our team to check availability and discuss your
+              visit.
+            </p>
+            <div className="mt-10 flex flex-wrap gap-4">
+              <ActionLink to="/booking" variant="solid">
+                Book Your Stay
+              </ActionLink>
+              <WhatsAppButton
+                label="Chat on WhatsApp"
+                message={whatsappMessages.general}
+                context="home_visit"
+              />
               <MapLink className="group inline-flex cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-sm border border-current px-7 py-3.5 text-[0.72rem] font-semibold uppercase tracking-[0.2em] text-foreground transition-all duration-300 hover:border-primary hover:bg-primary hover:text-primary-foreground">
-                Get directions
+                Get Directions
               </MapLink>
             </div>
           </div>
@@ -375,11 +409,11 @@ function HomePage() {
         </div>
       </section>
 
-      <CtaBand
-        title="Your next memory starts here."
-        body="Share your dates and the occasion — we will plan the rest with you."
-        context="home_final_cta"
-      />
+      <section className="bg-forest-deep py-12 text-center text-primary-foreground">
+        <p className="shell display-lg text-balance font-semibold">
+          Shri Grand Farm Stay – A Perfect Place for Celebrations.
+        </p>
+      </section>
     </>
   );
 }

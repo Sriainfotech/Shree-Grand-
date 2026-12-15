@@ -1,38 +1,31 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
-import { pageMeta, canonical } from "@/lib/seo";
-import { experiences, type Experience } from "@/data/experiences";
-import { categoryBySlug } from "@/data/experience-categories";
-import { ExperienceCategoryPage } from "./experiences.$slug";
+import { experiencePages } from "@/data/experience-pages";
+import { ExperiencePageView } from "@/components/experiences/ExperiencePageView";
+import { categoryBreadcrumbs, experiencePageHead } from "./experiences.$slug";
 
 // /experiences/<category>/<experience> — the category page, opened at that
 // experience's section (replaces the old /experiences/<category>#<experience>).
+// Canonical points at the category page, which holds the same content.
 export const Route = createFileRoute("/experiences_/$slug/$member")({
   loader: ({ params }) => {
-    const category = categoryBySlug(params.slug);
-    if (!category || !category.members.includes(params.member)) throw notFound();
-    const members = category.members
-      .map((slug) => experiences.find((e) => e.slug === slug))
-      .filter((e): e is Experience => Boolean(e));
-    return { category, members };
+    const page = experiencePages[params.slug];
+    const hasSection = page?.sections.some((s) => s.id === params.member);
+    if (!page || !hasSection) throw notFound();
+    return { slug: params.slug };
   },
-  head: ({ params, loaderData }) => {
-    if (!loaderData) return { meta: [{ title: "Unavailable" }, { name: "robots", content: "noindex" }] };
-    const experience = experiences.find((e) => e.slug === params.member);
-    const path = `/experiences/${params.slug}/${params.member}`;
-    return {
-      meta: pageMeta({
-        title: `${experience?.name ?? loaderData.category.name} — Shri Grand Farm Stay`,
-        description: `${loaderData.category.tagline} ${loaderData.category.intro}`.slice(0, 155),
-        path,
-      }),
-      links: canonical(path),
-    };
+  head: ({ loaderData }) => {
+    const page = loaderData ? experiencePages[loaderData.slug] : undefined;
+    if (!page) {
+      return { meta: [{ title: "Unavailable" }, { name: "robots", content: "noindex" }] };
+    }
+    return experiencePageHead(page);
   },
   component: MemberRoute,
 });
 
 function MemberRoute() {
-  const { category, members } = Route.useLoaderData();
+  const { slug } = Route.useLoaderData();
   const { member } = Route.useParams();
-  return <ExperienceCategoryPage category={category} members={members} focus={member} />;
+  const page = experiencePages[slug]!;
+  return <ExperiencePageView page={page} focus={member} breadcrumbs={categoryBreadcrumbs} />;
 }

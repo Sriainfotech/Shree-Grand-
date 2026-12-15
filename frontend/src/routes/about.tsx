@@ -1,80 +1,201 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { pageMeta, canonical } from "@/lib/seo";
-import { site, whatsappMessages } from "@/config/site";
+import { pageMeta, canonical, jsonLd, faqSchema } from "@/lib/seo";
+import * as AccordionPrimitive from "@radix-ui/react-accordion";
+import { ChevronDown } from "lucide-react";
 import { images } from "@/data/images";
-import { faqItems } from "@/data/faq";
-import { facilityBySlug } from "@/data/facilities";
-import { experienceCategories } from "@/data/experience-categories";
-import { PageHero, CtaBand, SplitBlock } from "@/components/ui/page";
-import { SectionHeader, InfoNote } from "@/components/ui/section";
-import { ActionLink } from "@/components/ui/actions";
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
+import { PageHero } from "@/components/ui/page";
+import { ContactBand } from "@/components/ui/contact-band";
+import { Figure } from "@/components/ui/section";
+import { Accordion, AccordionContent, AccordionItem } from "@/components/ui/accordion";
+
+// Copy, heading levels (H1–H6), SEO title/description and keywords come from the
+// SEO brief (ShriGrandFarmStay.pdf, "ABOUT : ABOUT THE PROPERTY").
+const aboutFaq = [
+  {
+    id: "location",
+    question: "Where is Shri Grand Farm Stay located?",
+    answer:
+      "Shri Grand Farm Stay is located in Vempally, Mancherial, Telangana, near the Vempally Municipality Office.",
+  },
+  {
+    id: "check-in-out",
+    question: "What are the check-in and check-out times?",
+    answer: "Check-in is at 12:00 PM, and check-out is at 10:00 AM.",
+  },
+  {
+    id: "confirm-booking",
+    question: "How do I confirm my booking?",
+    answer:
+      "Contact our team to discuss your dates and requirements. A 25% advance payment is required to hold the booking.",
+  },
+  {
+    id: "group-size",
+    question: "Is there a fixed group size limit?",
+    answer:
+      "Please contact our team with your expected group size so we can discuss the arrangements.",
+  },
+  {
+    id: "cancellation",
+    question: "What is the cancellation policy?",
+    answer:
+      "Please contact our team for the applicable cancellation terms before confirming your booking.",
+  },
+];
 
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: pageMeta({
-      title: "About the Property — Shri Grand Farm Stay, Mancherial",
+      title: "About Shri Grand Farm Stay | Private Farm Stay in Mancherial",
       description:
-        "The place behind the moments. Shri Grand Farm Stay is a private farm stay and celebration venue in Vempally, Mancherial, Telangana — pool, lawn, rooms, party hall, dining, garden and campfire, all on one property.",
+        "Discover Shri Grand Farm Stay in Vempally, Mancherial. Explore its private setting, pool, lawn, rooms and spaces for stays and celebrations.",
       path: "/about",
+      keywords: [
+        "Private Farm Stay in Mancherial",
+        "Farm Stay in Vempally",
+        "Private Farmhouse in Mancherial",
+        "Farm Stay in Telangana",
+        "Celebration Venue in Mancherial",
+      ],
     }),
     links: [
       ...canonical("/about"),
       // PageHero's image is the LCP element on this page.
       { rel: "preload", as: "image", href: images.aerial, fetchPriority: "high" },
     ],
+    scripts: jsonLd(faqSchema(aboutFaq)),
   }),
   component: AboutPage,
 });
 
-const values = [
+const properties = [
   {
-    title: "Hospitality",
-    body: "Attentive, unhurried and personal. Every booking is planned in conversation, not through a form alone.",
+    title: "Swimming Pool",
+    image: images.pool,
+    body: "Enjoy relaxed afternoons and refreshing moments at the swimming pool. It adds a recreational option for guests during their visit.",
   },
   {
-    title: "Celebrations",
-    body: "Lawns, an indoor hall and dining that adapt to birthdays, weddings, offsites and private functions.",
+    title: "Open Lawn",
+    image: images.lawn,
+    body: "The open lawn provides space for outdoor gatherings, ceremonies and evening celebrations. It offers a flexible setting for different occasions.",
   },
   {
-    title: "Nature",
-    body: "Garden, open sky and green space — the reason a day here feels longer than a day anywhere else.",
+    title: "Air-Conditioned Rooms",
+    image: images.room,
+    body: "The property has air-conditioned rooms for guests planning a comfortable stay. Room details can be discussed while planning your booking.",
   },
   {
-    title: "Together",
-    body: "Room for families, friends and teams to spend real time with each other.",
+    title: "Indoor Party Hall",
+    image: images.hall,
+    body: "The indoor party hall provides a dedicated space for celebrations, functions and group gatherings. It offers an indoor option alongside the property's outdoor spaces.",
+  },
+  {
+    title: "Garden",
+    image: images.garden,
+    body: "The garden areas add greenery and an open atmosphere to the property. They also provide a pleasant setting to spend time outdoors.",
+  },
+  {
+    title: "Dining Area",
+    image: images.dining,
+    body: "The dining area brings family members, friends and colleagues together over meals. Catering arrangements can be discussed during the booking process.",
+  },
+  {
+    title: "Campfire Area",
+    image: images.campfire,
+    body: "The campfire setting offers an outdoor space for relaxed conversations and time together under the open sky.",
   },
 ];
 
-/**
- * The full space-by-space breakdown. Descriptions are pulled straight from
- * `facilities.ts` (already-approved copy) rather than restated, so nothing
- * new is asserted about the property here.
- */
-const spaces = [
-  { slug: "swimming-pool", eyebrow: "Recreation", image: images.pool },
-  { slug: "lawn-area", eyebrow: "Outdoor", image: images.lawn },
-  { slug: "ac-rooms", eyebrow: "Accommodation", image: images.room },
-  { slug: "party-hall", eyebrow: "Celebration", image: images.hall },
-  { slug: "garden", eyebrow: "Outdoor", image: images.garden },
-  { slug: "dining-area", eyebrow: "Dining", image: images.dining },
-  { slug: "campfire", eyebrow: "Outdoor", image: images.campfire },
-] as const;
+const experiences = [
+  {
+    title: "Stays and Family Time",
+    slug: "stays-family",
+    body: "Spend quality time with family through a private stay, weekend getaway or day visit.",
+  },
+  {
+    title: "Private Celebrations",
+    slug: "celebrations",
+    body: "Plan birthdays, family gatherings, send-offs and other special occasions in an indoor or outdoor setting.",
+  },
+  {
+    title: "Weddings and Pre-Wedding Functions",
+    slug: "weddings",
+    body: "Explore spaces for wedding ceremonies, functions and pre-wedding shoots.",
+  },
+  {
+    title: "Corporate and Team Outings",
+    slug: "corporate-outings",
+    body: "Bring colleagues together for team outings, group activities and corporate offsites.",
+  },
+];
+
+const approach = [
+  {
+    title: "Hospitality",
+    body: "We believe every visit should feel personal. Our team discusses booking requirements and arrangements with guests.",
+  },
+  {
+    title: "Celebrations",
+    body: "From family occasions to group functions, the property offers indoor and outdoor spaces for different celebrations.",
+  },
+  {
+    title: "Nature",
+    body: "Garden areas and open spaces bring a refreshing outdoor setting to your time at the property.",
+  },
+  {
+    title: "Togetherness",
+    body: "The property is designed for families, friends and teams to spend time together and create meaningful memories.",
+  },
+];
+
+const body = "text-[0.98rem] leading-relaxed text-muted-foreground";
+const linkClass = "text-primary underline underline-offset-4 transition-colors hover:text-accent";
+
+/** SplitBlock layout (image + text, optionally reversed) with a configurable heading level and multiple paragraphs. */
+function Split({
+  as: Heading = "h2",
+  title,
+  paragraphs,
+  image,
+  imageAlt,
+  reverse = false,
+}: {
+  as?: "h2" | "h3";
+  title: string;
+  paragraphs: string[];
+  image: string;
+  imageAlt: string;
+  reverse?: boolean;
+}) {
+  return (
+    <div className="grid items-center gap-10 md:grid-cols-2 md:gap-16">
+      <Figure
+        src={image}
+        alt={imageAlt}
+        ratio="4/3"
+        className={reverse ? "md:order-2" : undefined}
+      />
+      <div>
+        <Heading className="display-lg text-balance">
+          {title}
+        </Heading>
+        {paragraphs.map((p) => (
+          <p key={p} className={`mt-5 ${body}`}>
+            {p}
+          </p>
+        ))}
+      </div>
+    </div>
+  );
+}
 
 function AboutPage() {
   return (
     <>
       <PageHero
         eyebrow="About the property"
-        title="THE PLACE BEHIND THE MOMENTS"
-        intro="One private property, taken over by your family, friends or team for the day or the weekend — created for moments that deserve more than an ordinary setting."
+        title="About Shri Grand Farm Stay – A Private Farm Stay in Mancherial"
         image={images.aerial}
-        imageAlt="Aerial view of a countryside farm stay with lawns and pool"
+        imageAlt="Aerial view of Shri Grand Farm Stay with lawns, garden and swimming pool in Vempally, Mancherial"
         breadcrumbs={[
           { label: "Home", to: "/" },
           { label: "About", to: "/about" },
@@ -90,78 +211,89 @@ function AboutPage() {
             height={320}
             className="mx-auto h-auto w-52 max-w-full md:mx-0 md:w-64"
           />
-          <div>
-            <SectionHeader
-              eyebrow="Introduction"
-              title="Shri Grand Farm Stay"
-              intro={site.description}
-            />
-            <InfoNote className="mt-8 max-w-2xl">
-              The line above is brand positioning, not a historical claim. Shri Grand Farm Stay's
-              story, milestones and team details will be published here once shared by the property.
-            </InfoNote>
+          <div className="max-w-2xl">
+            <h2 className="display-xl text-balance">The Place Behind the Moments</h2>
+            <p className={`mt-5 ${body}`}>
+              Some moments deserve more than an ordinary setting. Shri Grand Farm Stay is a private
+              farm stay in Vempally, Mancherial, Telangana, created for families, friends and teams
+              to spend meaningful time together.
+            </p>
+            <p className={`mt-4 ${body}`}>
+              Whether you are planning a family getaway, birthday celebration, wedding function or
+              corporate outing, the property offers spaces for different occasions. You can enjoy
+              the setting for a day or plan a weekend stay.
+            </p>
           </div>
         </div>
       </section>
 
       <section className="section-y bg-secondary/50">
         <div className="shell">
-          <SplitBlock
-            eyebrow="Our story"
-            title="A setting that lifts the occasion"
-            body="Shri Grand Farm Stay sits in Vempally, Mancherial — a private farm property with a swimming pool, open lawn, indoor party hall, air-conditioned rooms, dining and garden areas, so celebrations in and around Mancherial no longer have to fit into a banquet room. The property brings every space together in one private place, so a family, a couple or a company can take over the whole setting for a day or a weekend. Exact land area and building dimensions will be published once confirmed by the property."
+          <Split
+            title="A Setting That Lifts the Occasion"
+            paragraphs={[
+              "Located in Vempally, Shri Grand Farm Stay brings together open outdoor spaces and indoor facilities in one private property.",
+              "The property features a swimming pool, open lawn, indoor party hall, air-conditioned rooms, dining area and garden spaces. These areas offer different ways to enjoy your time together.",
+              "Instead of limiting your plans to a conventional banquet setting, you can explore an environment with both indoor and outdoor spaces. Families, couples and groups can plan their visit around the occasion they have in mind.",
+            ]}
             image={images.lawn}
-            imageAlt="Open lawn used for outdoor gatherings"
+            imageAlt="Open lawn and outdoor spaces at Shri Grand Farm Stay"
           />
         </div>
       </section>
 
-      <section className="pb-[clamp(4rem,9vw,8.5rem)]">
+      <section className="pb-[clamp(4rem,9vw,8.5rem)] pt-[clamp(4rem,9vw,8.5rem)]">
         <div className="shell">
-          <SectionHeader
-            eyebrow="Every space"
-            title="Explore the property, one space at a time"
-            intro="Pool, lawn, rooms, party hall, garden, dining and campfire — each part of the property, in its own words."
-          />
-          <div className="mt-16 space-y-16 md:space-y-20">
-            {spaces.map((s, i) => {
-              const facility = facilityBySlug(s.slug);
-              if (!facility) return null;
-              return (
-                <SplitBlock
-                  key={s.slug}
-                  eyebrow={s.eyebrow}
-                  title={facility.name}
-                  body={facility.description}
-                  image={s.image}
-                  imageAlt={facility.name}
-                  reverse={i % 2 === 1}
-                />
-              );
-            })}
+          <div className="max-w-2xl">
+            <h2 className="display-xl text-balance">Explore the Property</h2>
+            <p className={`mt-5 ${body}`}>
+              Every space has something different to offer. Together, they create a setting for
+              stays, gatherings and celebrations.
+            </p>
           </div>
+          <div className="mt-16 space-y-16 md:space-y-20">
+            {properties.map((p, i) => (
+              <Split
+                key={p.title}
+                as="h3"
+                title={p.title}
+                paragraphs={[p.body]}
+                image={p.image}
+                imageAlt={`${p.title} at Shri Grand Farm Stay`}
+                reverse={i % 2 === 1}
+              />
+            ))}
+          </div>
+          <h4 className="mt-14 text-[1rem] font-semibold">
+            <Link to="/facilities" className={`${linkClass} inline-flex items-center gap-2`}>
+              Explore the full details on our Facilities page
+              <span aria-hidden>→</span>
+            </Link>
+          </h4>
         </div>
       </section>
 
       <section className="section-y bg-secondary/50">
         <div className="shell">
-          <SectionHeader
-            eyebrow="Who it's for"
-            title="However you want to use it"
-            intro="Every category below has its own page with occasion-specific detail — timelines, spaces used and answers to the questions people actually ask."
-          />
+          <div className="max-w-2xl">
+            <h2 className="display-xl text-balance">A Place for Different Experiences</h2>
+            <p className={`mt-5 ${body}`}>
+              Every group visits with a different plan. Shri Grand Farm Stay offers a setting for
+              several types of experiences.
+            </p>
+          </div>
           <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {experienceCategories.map((cat) => (
+            {experiences.map((e) => (
               <Link
-                key={cat.slug}
+                key={e.slug}
                 to="/experiences/$slug"
-                params={{ slug: cat.slug }}
+                params={{ slug: e.slug }}
                 className="group border-t border-border pt-6 transition-colors hover:border-primary"
               >
                 <h3 className="display-lg transition-colors group-hover:text-primary">
-                  {cat.name}
+                  {e.title}
                 </h3>
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{cat.tagline}</p>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{e.body}</p>
               </Link>
             ))}
           </div>
@@ -170,21 +302,24 @@ function AboutPage() {
 
       <section className="section-y">
         <div className="shell space-y-20">
-          <SplitBlock
-            eyebrow="Hospitality"
-            title="Planned with you, not around you"
-            body="Every stay and every event is confirmed in conversation — dates, group size, catering and the spaces you need. Check-in is at 12:00 PM and check-out at 10:00 AM, with 50% advance to hold a booking, online or offline."
+          <Split
+            title="Planned Around Your Occasion"
+            paragraphs={[
+              "Every booking is discussed with our team so the arrangements match your plans. You can discuss your preferred dates, group size, catering requirements and the spaces you would like to use.",
+              "Our check-in time is 12:00 PM, and check-out time is 10:00 AM. A 25% advance payment is required to hold a booking. Advance payment can be made online or offline.",
+              "For availability and booking details, contact our team directly.",
+            ]}
             image={images.dining}
-            imageAlt="Dining area set for a group meal"
+            imageAlt="Dining area set for a group meal at Shri Grand Farm Stay"
           />
         </div>
       </section>
 
       <section className="section-y bg-secondary/50">
         <div className="shell">
-          <SectionHeader eyebrow="What we care about" title="Our philosophy" />
+          <h2 className="display-xl max-w-2xl text-balance">Our Approach to Every Visit</h2>
           <div className="mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
-            {values.map((v) => (
+            {approach.map((v) => (
               <div key={v.title} className="border-t border-border pt-6">
                 <h3 className="text-[0.72rem] font-semibold uppercase tracking-[0.26em] text-primary">
                   {v.title}
@@ -195,21 +330,23 @@ function AboutPage() {
               </div>
             ))}
           </div>
-          <div className="mt-14">
-            <ActionLink to="/facilities" variant="link">
-              See every facility in detail
-            </ActionLink>
-          </div>
         </div>
       </section>
 
       <section className="section-y">
         <div className="shell max-w-3xl">
-          <SectionHeader eyebrow="Good to know" title="Common questions about staying or booking" />
+          <h3 className="display-xl text-balance">Frequently Asked Questions</h3>
           <Accordion type="single" collapsible className="mt-10">
-            {faqItems.map((item) => (
+            {aboutFaq.map((item) => (
               <AccordionItem key={item.id} value={item.id}>
-                <AccordionTrigger>{item.question}</AccordionTrigger>
+                <AccordionPrimitive.Header asChild>
+                  <h5 className="flex">
+                    <AccordionPrimitive.Trigger className="flex flex-1 cursor-pointer items-center justify-between py-4 text-left text-sm font-medium transition-all hover:underline [&[data-state=open]>svg]:rotate-180">
+                      {item.question}
+                      <ChevronDown className="h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-200" />
+                    </AccordionPrimitive.Trigger>
+                  </h5>
+                </AccordionPrimitive.Header>
                 <AccordionContent>{item.answer}</AccordionContent>
               </AccordionItem>
             ))}
@@ -217,10 +354,10 @@ function AboutPage() {
         </div>
       </section>
 
-      <CtaBand
-        title="Take the whole place for a weekend."
-        body="Check availability for your dates and group."
-        whatsappMessage={whatsappMessages.stay}
+      <ContactBand
+        title="Plan Your Visit to Shri Grand Farm Stay"
+        body="Looking for a private farm stay in Mancherial for your next family getaway or celebration? Explore the property and discuss your plans with our team."
+        whatsappMessage="Hi, I would like to enquire about Shri Grand Farm Stay."
         context="about_cta"
       />
     </>

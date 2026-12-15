@@ -18,9 +18,9 @@ import { ApiRequestError } from "@/config/api";
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: pageMeta({
-      title: "Contact Us — Shri Grand Farm Stay, Mancherial",
+      title: "Contact Shri Grand Farm Stay | Mancherial, Telangana",
       description:
-        "Get in touch with Shri Grand Farm Stay, Vempally, Mancherial, Telangana — phone, WhatsApp, email, Instagram and an enquiry form.",
+        "Contact Shri Grand Farm Stay in Vempally, Mancherial, for bookings, family stays, celebrations, weddings and corporate outings.",
       path: "/contact",
     }),
     links: canonical("/contact"),
