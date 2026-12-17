@@ -16,7 +16,7 @@ export const Route = createFileRoute("/facilities")({
     meta: pageMeta({
       title: "Farmhouse Facilities in Mancherial | Shri Grand Farm Stay",
       description:
-        "Explore 14 facilities at Shri Grand Farm Stay in Vempally, Mancherial, including AC rooms, pool, lawn, party hall, dining, garden and more.",
+        "Explore 14 facilities at Shri Grand Farm Stay in Vempally, Mancherial, including AC rooms, pool, lawn, and party hall.",
       path: "/facilities",
       keywords: [
         "Farmhouse Facilities in Mancherial",

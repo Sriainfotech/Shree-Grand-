@@ -60,7 +60,7 @@ export function FaqPreview() {
         <Accordion type="single" collapsible className="mt-10">
           {homeFaqItems.map((item) => (
             <AccordionItem key={item.id} value={item.id}>
-              <AccordionTrigger className="py-5 text-[1.15rem] leading-snug sm:text-[1.25rem]">
+              <AccordionTrigger headingLevel={5} className="py-5 text-[1.15rem] leading-snug sm:text-[1.25rem]">
                 {item.question}
               </AccordionTrigger>
               <AccordionContent className="text-[1.02rem] leading-relaxed text-muted-foreground">

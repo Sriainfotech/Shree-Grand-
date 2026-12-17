@@ -204,7 +204,7 @@ export const staysFamilyPage: ExpPage = {
   seo: {
     title: "Family Stay & Weekend Getaway in Mancherial | Shri Grand",
     description:
-      "Plan a family stay, weekend getaway or day out at Shri Grand Farm Stay in Vempally, Mancherial. Enjoy private spaces, a pool, lawn and more.",
+      "Plan a family stay, weekend getaway, or day out at Shri Grand Farm Stay in Vempally, Mancherial with a pool and lawn.",
     keywords: [
       "Family Stay in Mancherial",
       "Weekend Getaway in Mancherial",
@@ -377,7 +377,7 @@ export const celebrationsPage: ExpPage = {
   seo: {
     title: "Birthday & Celebration Venue in Mancherial | Shri Grand",
     description:
-      "Celebrate birthdays, anniversaries and private parties at Shri Grand Farm Stay in Vempally, Mancherial. Enjoy a private lawn, party hall and more.",
+      "Celebrate birthdays, anniversaries, and private parties at Shri Grand Farm Stay in Vempally, Mancherial with a party hall.",
     keywords: [
       "Birthday and Celebration Venue in Mancherial",
       "Birthday Party Venue in Mancherial",
@@ -543,7 +543,7 @@ export const weddingsPage: ExpPage = {
   slug: "weddings",
   path: "/experiences/weddings",
   seo: {
-    title: "Wedding Venue & Pre-Wedding Shoots in Mancherial | Shri Grand",
+    title: "Wedding Venue & Pre-Wedding Shoots Mancherial | Shri Grand",
     description:
       "Plan wedding functions and pre-wedding shoots at Shri Grand Farm Stay in Vempally, Mancherial, with a lawn, party hall, garden and pool.",
     keywords: [

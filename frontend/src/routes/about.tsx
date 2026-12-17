@@ -47,7 +47,7 @@ export const Route = createFileRoute("/about")({
     meta: pageMeta({
       title: "About Shri Grand Farm Stay | Private Farm Stay in Mancherial",
       description:
-        "Discover Shri Grand Farm Stay in Vempally, Mancherial. Explore its private setting, pool, lawn, rooms and spaces for stays and celebrations.",
+        "Discover Shri Grand Farm Stay in Vempally, Mancherial—a private setting with a pool, lawn, and rooms for stays.",
       path: "/about",
       keywords: [
         "Private Farm Stay in Mancherial",

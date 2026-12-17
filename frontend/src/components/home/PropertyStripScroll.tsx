@@ -130,7 +130,7 @@ export function PropertyStripScroll() {
                   <span className="text-[0.66rem] tracking-[0.22em] text-accent">
                     {String(i + 1).padStart(2, "0")}
                   </span>
-                  <p className="display-xl mt-3 transition-colors">{s.label}</p>
+                  <h4 className="display-xl mt-3 transition-colors">{s.label}</h4>
                   <p className="mt-4 max-w-md text-sm leading-relaxed text-muted-foreground">
                     {s.description}
                   </p>

@@ -77,7 +77,13 @@ export function PageHero({
           </>
         ) : null}
         <Eyebrow className="text-primary-foreground/90">{eyebrow}</Eyebrow>
-        <h1 className="display-hero mt-6 max-w-4xl text-balance">{title}</h1>
+        <h1 className="display-hero mt-6 max-w-4xl text-balance">
+          {title.split(" – ").map((part, i) => (
+            <span key={i} className="block">
+              {part}
+            </span>
+          ))}
+        </h1>
         {intro ? (
           <p className="mt-6 max-w-xl text-[0.98rem] leading-relaxed text-primary-foreground/95">
             {intro}
@@ -97,9 +103,11 @@ export function CtaBand({
   whatsappMessage = whatsappMessages.general,
   context = "cta_band",
   className,
+  buttonHeadingLevel,
 }: {
   title: string;
   body?: string | undefined;
+  buttonHeadingLevel?: 5 | undefined;
   primaryLabel?: string | undefined;
   primaryTo?: string | undefined;
   whatsappMessage?: string | undefined;
@@ -116,10 +124,25 @@ export function CtaBand({
           </p>
         ) : null}
         <div className="mt-10 flex flex-wrap justify-center gap-4">
-          <ActionLink to={primaryTo as never} variant="gold">
-            {primaryLabel}
-          </ActionLink>
-          <WhatsAppButton variant="ghostLight" message={whatsappMessage} context={context} />
+          {buttonHeadingLevel === 5 ? (
+            <>
+              <h5 className="m-0 font-sans">
+                <ActionLink to={primaryTo as never} variant="gold">
+                  {primaryLabel}
+                </ActionLink>
+              </h5>
+              <h5 className="m-0 font-sans">
+                <WhatsAppButton variant="ghostLight" message={whatsappMessage} context={context} />
+              </h5>
+            </>
+          ) : (
+            <>
+              <ActionLink to={primaryTo as never} variant="gold">
+                {primaryLabel}
+              </ActionLink>
+              <WhatsAppButton variant="ghostLight" message={whatsappMessage} context={context} />
+            </>
+          )}
         </div>
       </div>
     </section>

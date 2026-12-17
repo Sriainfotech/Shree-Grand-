@@ -19,7 +19,7 @@ export const Route = createFileRoute("/")({
     meta: pageMeta({
       title: "Farm Stay in Mancherial & Celebrations | Shri Grand Farm Stay",
       description:
-        "Discover Shri Grand Farm Stay in Vempally, Mancherial. Enjoy a private setting for family stays, celebrations, weddings and group outings.",
+        "Discover Shri Grand Farm Stay in Vempally, Mancherial—a private venue for family stays, celebrations, and weddings.",
       path: "/",
       keywords: [
         "Farm Stay in Mancherial",
@@ -123,13 +123,17 @@ function HomePage() {
           <p className="reveal text-[0.68rem] font-semibold uppercase tracking-[0.34em] text-primary-foreground/75" style={{ animationDelay: "0ms" }}>
             {site.nameUpper}
           </p>
-          <h1 className="display-hero mt-6 max-w-4xl text-balance" aria-label={heroTitle}>
-            {heroTitle.split(" ").map((w, i) => (
-              <span key={i} aria-hidden className="inline-block overflow-hidden align-bottom pb-[0.12em]">
-                <span className="hero-word" style={{ animationDelay: `${150 + i * 70}ms` }}>
-                  {w}
-                </span>
-                {"\u00a0"}
+          <h1 className="display-hero mt-6 max-w-4xl text-balance" aria-label={heroTitle.replace(" – ", " ")}>
+            {heroTitle.split(" – ").map((line, li) => (
+              <span key={li} aria-hidden className="block">
+                {line.split(" ").map((w, i) => (
+                  <span key={i} className="inline-block overflow-hidden align-bottom pb-[0.12em]">
+                    <span className="hero-word" style={{ animationDelay: `${150 + (li * 5 + i) * 70}ms` }}>
+                      {w}
+                    </span>
+                    {" "}
+                  </span>
+                ))}
               </span>
             ))}
           </h1>
@@ -340,9 +344,9 @@ function HomePage() {
                 <span className="text-[0.85rem] font-semibold tracking-[0.22em] text-accent">
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                <h3 className="mt-3 text-[1.1rem] font-semibold leading-snug text-primary">
+                <h5 className="mt-3 text-[1.1rem] font-semibold leading-snug text-primary">
                   {title}
-                </h3>
+                </h5>
                 <p className="mt-3 text-[1.02rem] leading-relaxed text-muted-foreground">{desc}</p>
               </li>
             ))}
@@ -362,16 +366,20 @@ function HomePage() {
             <p className="mt-6 text-[0.98rem] leading-relaxed text-muted-foreground">
               Make time for the people who matter and enjoy a different kind of getaway.
             </p>
-            <address className="mt-6 text-[0.95rem] not-italic leading-relaxed text-muted-foreground">
+            <h5 className="mt-6 font-sans text-[0.95rem] font-semibold text-foreground">
               Shri Grand Farm Stay
-              <br />
+            </h5>
+            <address className="mt-1 text-[0.95rem] not-italic leading-relaxed text-muted-foreground">
               {site.location.village}, {site.location.city}
               <br />
               {site.location.state}, India
               <br />
               Landmark: {site.location.landmark}.
             </address>
-            <p className="mt-6 text-[0.95rem] leading-relaxed text-muted-foreground">
+            <h6 className="mt-6 font-sans text-[0.95rem] font-semibold text-foreground">
+              Contact details:
+            </h6>
+            <p className="mt-1 text-[0.95rem] leading-relaxed text-muted-foreground">
               Phone / WhatsApp: {site.contact.phoneDisplay}
               <br />
               Email: {site.contact.email}

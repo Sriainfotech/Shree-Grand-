@@ -345,6 +345,7 @@ function PackagesPage() {
         body="Planning a family stay, day outing, birthday, wedding or corporate event? Share your dates and group size with Shri Grand Farm Stay. Our team will help you discuss the suitable package and confirm the price."
         whatsappMessage={waPackages}
         context="packages_cta"
+        buttonHeadingLevel={5}
       />
     </>
   );

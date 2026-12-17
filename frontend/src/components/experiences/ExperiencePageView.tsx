@@ -511,7 +511,7 @@ export function ExperiencePageView({
             ) : null}
             {text ? (
               <div className="mt-12 border border-dashed border-border bg-card px-8 py-16 text-center">
-                <h4 className="display-lg">{text.text.split(/(?<=\.)\s+/)[0]}</h4>
+                <p className="display-lg font-display">{text.text.split(/(?<=\.)\s+/)[0]}</p>
                 <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-muted-foreground">
                   {text.text.split(/(?<=\.)\s+/).slice(1).join(" ")}
                 </p>

@@ -1,3 +1,4 @@
+import { site } from "@/config/site";
 import { ActionLink, WhatsAppButton } from "@/components/ui/actions";
 
 /**
@@ -25,10 +26,27 @@ export function ContactBand({
           {body}
         </p>
         <div className="mt-10 flex flex-wrap justify-center gap-4">
-          <ActionLink to="/booking" variant="gold">
-            Book your stay
-          </ActionLink>
-          <WhatsAppButton variant="ghostLight" message={whatsappMessage} context={context} />
+          <h6 className="m-0 font-sans">
+            <ActionLink to="/booking" variant="gold">
+              Book your stay
+            </ActionLink>
+          </h6>
+          <h6 className="m-0 font-sans">
+            <WhatsAppButton variant="ghostLight" message={whatsappMessage} context={context} />
+          </h6>
+        </div>
+        <div className="mt-8 space-y-1 text-sm text-primary-foreground/75">
+          {(
+            [
+              ["Location", `${site.location.village}, ${site.location.city}, ${site.location.state}`],
+              ["Phone", site.contact.phoneDisplay],
+              ["Email", site.contact.email],
+            ] as [string, string][]
+          ).map(([label, value]) => (
+            <h6 key={label} className="m-0 font-sans text-sm font-normal normal-case tracking-normal">
+              <span className="font-semibold text-primary-foreground">{label}:</span> {value}
+            </h6>
+          ))}
         </div>
       </div>
     </section>
