@@ -545,7 +545,7 @@ export const weddingsPage: ExpPage = {
   seo: {
     title: "Wedding Venue & Pre-Wedding Shoots Mancherial | Shri Grand",
     description:
-      "Plan wedding functions and pre-wedding shoots at Shri Grand Farm Stay in Vempally, Mancherial, with a lawn, party hall, garden and pool.",
+      "Celebrate weddings and pre-wedding shoots at Shri Grand Farm Stay, Vempally, Mancherial, featuring a spacious lawn, party hall, garden, and pool.",
     keywords: [
       "Wedding Venue in Mancherial",
       "Destination Wedding Venue in Mancherial",

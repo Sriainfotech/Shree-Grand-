@@ -17,7 +17,7 @@ import { PropertyStripScroll } from "@/components/home/PropertyStripScroll";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: pageMeta({
-      title: "Farm Stay in Mancherial & Celebrations | Shri Grand Farm Stay",
+      title: "Farm Stay in Mancherial & Celebrations | ShriGrand",
       description:
         "Discover Shri Grand Farm Stay in Vempally, Mancherial—a private venue for family stays, celebrations, and weddings.",
       path: "/",
