@@ -3,6 +3,7 @@ import { images } from "@/data/images";
 import { SectionHeader } from "@/components/ui/section";
 import { ActionLink } from "@/components/ui/actions";
 import { cn } from "@/lib/utils";
+import { responsive } from "@/lib/img";
 
 const spaces = [
   {
@@ -95,6 +96,7 @@ export function PropertyStripScroll() {
                 <img
                   key={s.key}
                   src={s.src}
+                  {...responsive(s.src, "(min-width: 1024px) 50vw, 100vw")}
                   alt={s.alt}
                   loading={i === 0 ? "eager" : "lazy"}
                   decoding="async"

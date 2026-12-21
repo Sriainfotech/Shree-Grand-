@@ -12,7 +12,9 @@ export function Footer() {
         <div>
           <Link to="/" aria-label={`${site.name} — home`} className="inline-block">
             <img
-              src="/logo.png"
+              src="/logo-480.webp"
+              loading="lazy"
+              decoding="async"
               alt={`${site.name} crest`}
               width={280}
               height={187}

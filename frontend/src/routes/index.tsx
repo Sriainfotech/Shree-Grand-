@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { MapPin } from "lucide-react";
 import { pageMeta, canonical, jsonLd, lodgingSchema, faqSchema } from "@/lib/seo";
+import { responsive } from "@/lib/img";
 import { site, whatsappMessages } from "@/config/site";
 import { images } from "@/data/images";
 import { galleryItems } from "@/data/gallery";
@@ -196,6 +197,7 @@ function HomePage() {
           <div className="relative aspect-[4/3] overflow-hidden lg:aspect-auto">
             <img
               src={images.aerial}
+              {...responsive(images.aerial, "(min-width: 1024px) 45vw, 100vw")}
               alt="Aerial view of open lawns, garden and a pool at a countryside property"
               loading="lazy"
               decoding="async"
@@ -230,6 +232,7 @@ function HomePage() {
                 >
                   <img
                     src={images[cat?.image ?? "hall"]}
+                    {...responsive(images[cat?.image ?? "hall"], "(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw")}
                     alt={o.title}
                     loading="lazy"
                     decoding="async"
@@ -275,6 +278,7 @@ function HomePage() {
               >
                 <img
                   src={images[item.image]}
+                  {...responsive(images[item.image], "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw")}
                   alt={item.title}
                   loading="lazy"
                   decoding="async"

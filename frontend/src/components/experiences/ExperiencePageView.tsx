@@ -6,6 +6,7 @@ import { site } from "@/config/site";
 import { images } from "@/data/images";
 import { categoryBySlug } from "@/data/experience-categories";
 import { cn } from "@/lib/utils";
+import { responsive } from "@/lib/img";
 import { PageHero } from "@/components/ui/page";
 import { Figure, InfoNote } from "@/components/ui/section";
 import { ActionLink, WhatsAppButton } from "@/components/ui/actions";
@@ -426,6 +427,7 @@ function CardsGrid({ block }: { block: Block<"cards"> }) {
         >
           <img
             src={images[c.image]}
+            {...responsive(images[c.image], "(min-width: 640px) 50vw, 100vw")}
             alt={c.title}
             loading="lazy"
             decoding="async"

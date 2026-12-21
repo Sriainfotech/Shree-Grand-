@@ -1,0 +1,133 @@
+{
+ "quote_bg": [
+  480,
+  768,
+  770
+ ],
+ "real-aerial-cctv": [
+  480,
+  768,
+  1080,
+  1599
+ ],
+ "real-bedroom-01": [
+  480,
+  768,
+  1080,
+  1600
+ ],
+ "real-bedroom-02": [
+  480,
+  768,
+  1080,
+  1280
+ ],
+ "real-bedroom-leaf-wall": [
+  480,
+  768,
+  1080,
+  1280
+ ],
+ "real-bedroom-palm-wall": [
+  480,
+  768,
+  1080,
+  1600
+ ],
+ "real-campfire": [
+  480,
+  768,
+  1080,
+  1280
+ ],
+ "real-campfire-pit": [
+  480,
+  768,
+  1080,
+  1280
+ ],
+ "real-dining-02": [
+  480,
+  768,
+  1040
+ ],
+ "real-dining": [
+  480,
+  768,
+  1080,
+  1280
+ ],
+ "real-dining-outdoor-01": [
+  480,
+  768,
+  1080,
+  1280
+ ],
+ "real-dining-outdoor-02": [
+  480,
+  768,
+  1040
+ ],
+ "real-gate-welcome": [
+  480,
+  768,
+  1080,
+  1600
+ ],
+ "real-hall-pergola": [
+  480,
+  768,
+  1040
+ ],
+ "real-hero-gate": [
+  480,
+  768,
+  1080,
+  1600
+ ],
+ "real-kids-play": [
+  480,
+  768,
+  1080,
+  1280
+ ],
+ "real-pergola-mural": [
+  480,
+  768,
+  1040
+ ],
+ "real-playground-slide": [
+  480,
+  768,
+  1080,
+  1280
+ ],
+ "real-pool-02": [
+  480,
+  768,
+  1080,
+  1599
+ ],
+ "real-pool": [
+  480,
+  768,
+  1040
+ ],
+ "real-pool-exterior-bright": [
+  480,
+  768,
+  1080,
+  1599
+ ],
+ "real-pool-exterior-cloudy": [
+  480,
+  768,
+  1080,
+  1600
+ ],
+ "real-pool-pergola": [
+  480,
+  768,
+  1040
+ ]
+}

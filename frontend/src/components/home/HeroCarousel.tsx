@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { images } from "@/data/images";
 import { cn } from "@/lib/utils";
+import { responsive } from "@/lib/img";
 
 const slides = [
   { src: images.hero, alt: "Evening view of a countryside farm stay with lawns and warm lighting" },
@@ -34,6 +35,7 @@ export function HeroCarousel() {
         <img
           key={slide.src}
           src={slide.src}
+          {...responsive(slide.src, "100vw")}
           alt={slide.alt}
           width={1920}
           height={1088}

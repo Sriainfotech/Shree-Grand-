@@ -24,7 +24,7 @@ export function LogoSpinner({
         className="absolute inset-0 animate-spin rounded-full border-[3px] border-primary/15 border-t-accent"
       />
       <img
-        src="/logo.png"
+        src="/logo-240.webp"
         alt=""
         aria-hidden
         className="h-[58%] w-[58%] object-contain"

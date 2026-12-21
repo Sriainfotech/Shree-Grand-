@@ -20,7 +20,7 @@ export function Logo({
       className={cn("inline-flex items-center", className)}
     >
       <img
-        src="/logo.png"
+        src="/logo-240.webp"
         alt={`${site.name} — ${site.tagline}`}
         width={216}
         height={144}

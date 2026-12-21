@@ -5,6 +5,7 @@ import { WhatsAppButton, ActionLink } from "@/components/ui/actions";
 import { whatsappMessages } from "@/config/site";
 import { breadcrumbSchema } from "@/lib/seo";
 import { cn } from "@/lib/utils";
+import { responsive } from "@/lib/img";
 
 /** Standard inner-page hero: image band + editorial title block. */
 export function PageHero({
@@ -42,6 +43,7 @@ export function PageHero({
           if (el?.complete && el.naturalWidth > 0) setLoaded(true);
         }}
         src={image}
+        {...responsive(image, "100vw")}
         alt={imageAlt}
         width={1920}
         height={1088}

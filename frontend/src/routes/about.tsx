@@ -205,7 +205,7 @@ function AboutPage() {
       <section className="section-y">
         <div className="shell grid gap-12 md:grid-cols-[auto_1fr] md:items-center md:gap-16">
           <img
-            src="/img/logo/logo.png"
+            src="/img/logo/logo-400.webp"
             alt="Shri Grand Farm Stay crest"
             width={320}
             height={320}

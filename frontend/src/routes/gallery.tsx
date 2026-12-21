@@ -89,6 +89,7 @@ function GalleryPage() {
                       ratio="4/3"
                       caption={p.caption}
                       priority={category === "all" && i === 0}
+                      sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
                     />
                   ))}
                 </div>

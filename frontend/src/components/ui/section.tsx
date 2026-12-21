@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import { ImageOff } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { responsive } from "@/lib/img";
 
 export function Eyebrow({
   children,
@@ -54,6 +55,7 @@ export function Figure({
   imgClassName,
   priority = false,
   caption,
+  sizes,
 }: {
   src: string;
   alt: string;
@@ -62,6 +64,8 @@ export function Figure({
   imgClassName?: string | undefined;
   priority?: boolean | undefined;
   caption?: string | undefined;
+  /** `sizes` hint for the responsive srcset; defaults suit half-width-on-desktop figures. */
+  sizes?: string | undefined;
 }) {
   const [broken, setBroken] = useState(false);
   const [loaded, setLoaded] = useState(false);
@@ -100,6 +104,7 @@ export function Figure({
               if (el?.complete && el.naturalWidth > 0) setLoaded(true);
             }}
             src={src}
+            {...responsive(src, sizes ?? "(min-width: 1024px) 50vw, 100vw")}
             alt={alt}
             loading={priority ? "eager" : "lazy"}
             decoding="async"
